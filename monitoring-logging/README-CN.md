@@ -7,7 +7,7 @@
 ## 🟢 **第一部分：可观测性基础、指标与 Prometheus（第 1–60 题）**
 
 ### **1. 监控与可观测性的根本区别是什么？**
-**答案：**监控根据静态阈值跟踪预定义指标（“系统是否正常运行？”）。可观测性是系统的一种属性，使工程师能够根据其外部遥测输出（指标、日志、追踪、性能剖析）推断内部状态，针对未预见的故障模式回答“系统为什么发生故障？”。
+**答案：** 监控根据静态阈值跟踪预定义指标（“系统是否正常运行？”）。可观测性是系统的一种属性，使工程师能够根据其外部遥测输出（指标、日志、追踪、性能剖析）推断内部状态，针对未预见的故障模式回答“系统为什么发生故障？”。
 
 ### **2. 解释可观测性的三大支柱，以及故障期间它们如何关联。**
 **答案：**
@@ -29,7 +29,7 @@
 - **USE（用于基础设施与硬件资源）：** **U**tilization（资源忙碌时间百分比）、**S**aturation（队列积压）、**E**rrors（错误事件数）。
 
 ### **5. 什么是 Prometheus？它基于拉取的架构如何工作？**
-**答案：**开源时序数据库和监控系统。利用 Kubernetes 服务发现，定期从应用和 Exporter 暴露的 HTTP `/metrics` 端点抓取（拉取）纯文本指标，将样本存入自有的本地 TSDB 引擎。
+**答案：** 开源时序数据库和监控系统。利用 Kubernetes 服务发现，定期从应用和 Exporter 暴露的 HTTP `/metrics` 端点抓取（拉取）纯文本指标，将样本存入自有的本地 TSDB 引擎。
 
 ### **6. 解释 Prometheus 的四种核心指标类型。**
 **答案：**
@@ -39,7 +39,7 @@
 4. **Summary（摘要）：** 采样观测值，并在客户端按滑动时间窗口计算 phi 分位数（p50、p90、p99）。
 
 ### **7. 什么是 Prometheus Exporter？**
-**答案：**轻量级代理，将未原生输出 Prometheus 指标的第三方系统遥测数据转换为指标，并通过 `/metrics` 暴露（例如 `node_exporter`、`mysqld_exporter`、`blackbox_exporter`）。
+**答案：** 轻量级代理，将未原生输出 Prometheus 指标的第三方系统遥测数据转换为指标，并通过 `/metrics` 暴露（例如 `node_exporter`、`mysqld_exporter`、`blackbox_exporter`）。
 
 ### **8. PromQL 中 `rate()` 与 `irate()` 的关键区别是什么？**
 **答案：**
@@ -60,10 +60,10 @@ histogram_quantile(
 **答案：**基数是所有标签组合相乘后产生的唯一时间序列总数。加入高基数标签（`user_id`、`email`、`order_id`）会使 Prometheus TSDB 索引内存指数增长，导致 OOM 崩溃。高基数数据应放在**日志或追踪**中，绝不能放入指标标签。
 
 ### **11. 什么是 Prometheus Exemplar？**
-**答案：**直接附加到 Prometheus TSDB 指标样本上的特定 Trace ID 引用。在 Grafana 中点击延迟尖峰数据点，即可一键打开 Grafana Tempo 中对应的分布式追踪。
+**答案：** 直接附加到 Prometheus TSDB 指标样本上的特定 Trace ID 引用。在 Grafana 中点击延迟尖峰数据点，即可一键打开 Grafana Tempo 中对应的分布式追踪。
 
 ### **12. 什么是 Grafana？它在现代可观测性中发挥什么作用？**
-**答案：**开源可视化和分析平台，连接异构数据源（Prometheus、Loki、Tempo、Elasticsearch、CloudWatch），展示统一看板、告警和关联遥测视图。
+**答案：** 开源可视化和分析平台，连接异构数据源（Prometheus、Loki、Tempo、Elasticsearch、CloudWatch），展示统一看板、告警和关联遥测视图。
 
 ### **13. Prometheus 中的 Alertmanager 是什么？**
 **答案：**处理 Prometheus 等客户端应用发送的告警。在向 PagerDuty、Slack、Opsgenie 或电子邮件发送通知前，负责**去重、分组、路由、抑制和静默**。
@@ -85,7 +85,7 @@ histogram_quantile(
 - **基于日志的指标查询：** `sum(rate({app="payment"} |= "ERROR" [5m])) by (region)`（从原始日志文本推导实时错误率指标）。
 
 ### **17. 什么是 Grafana Tempo？**
-**答案：**分布式追踪后端，无需 Elasticsearch，直接将原始 Span 存入廉价云对象存储（Amazon S3、GCS），使用从日志或指标获得的 `trace_id` 查询追踪。
+**答案：** 分布式追踪后端，无需 Elasticsearch，直接将原始 Span 存入廉价云对象存储（Amazon S3、GCS），使用从日志或指标获得的 `trace_id` 查询追踪。
 
 ### **18. 比较用于长期保存 Prometheus 指标的 Thanos 与 Grafana Mimir。**
 **答案：**
@@ -93,7 +93,7 @@ histogram_quantile(
 - **Grafana Mimir：** 可大规模扩展的多租户时序数据库，直接接收 Prometheus Remote Write，提供高可用全局查询和自动降采样。
 
 ### **19. 什么是 OpenTelemetry（OTel）？**
-**答案：**CNCF 厂商中立框架，提供标准化 API、SDK 和采集器工具，在多语言微服务架构中生成、收集、转换和导出遥测数据（指标、日志、追踪）。
+**答案：** CNCF 厂商中立框架，提供标准化 API、SDK 和采集器工具，在多语言微服务架构中生成、收集、转换和导出遥测数据（指标、日志、追踪）。
 
 ### **20. 解释 OpenTelemetry Collector 架构（Receiver、Processor、Exporter）。**
 **答案：**
@@ -107,7 +107,7 @@ histogram_quantile(
 - **Span：** Trace 中单个连续工作单元（例如 HTTP 请求或 SQL 查询），包含开始/结束时间戳、Span 上下文、标签和日志。
 
 ### **22. 什么是 W3C TraceContext？**
-**答案：**跨微服务边界传播的标准 HTTP 请求头：
+**答案：** 跨微服务边界传播的标准 HTTP 请求头：
 - `traceparent`：编码版本、`trace-id`、`parent-span-id` 和追踪标志。
 - `tracestate`：携带厂商特定路由元数据。
 
@@ -120,13 +120,13 @@ histogram_quantile(
 **答案：**利用低开销 **eBPF 探针**，持续从生产工作负载收集运行时 CPU、内存分配及线程竞争调用栈，以交互式**火焰图**展示瓶颈。
 
 ### **25. Cilium 中用于网络可观测性的 eBPF Hubble 是什么？**
-**答案：**利用 Linux 内核 eBPF 探针，可视化服务间通信依赖图、网络延迟、TCP 丢包、DNS 查询失败和 HTTP 状态码，无需应用插桩。
+**答案：** 利用 Linux 内核 eBPF 探针，可视化服务间通信依赖图、网络延迟、TCP 丢包、DNS 查询失败和 HTTP 状态码，无需应用插桩。
 
 ### **26. 什么是 SLO 多窗口多燃烧率告警？**
 **答案：**Google SRE 最佳实践：当错误预算的**燃烧率**将在关键时间内耗尽预算时告警（例如 1 小时与 5 分钟窗口中出现 14.4 倍燃烧率，将消耗 2% 预算 $\rightarrow$ 立即呼叫值班人员）。
 
 ### **27. 什么是 Prometheus Remote Write 和 WAL？**
-**答案：**Prometheus 立即将收到的样本写入磁盘预写日志（WAL）。Remote Write 使用 snappy 压缩的 Protocol Buffers 将指标流式传至长期存储（Mimir）。远程端点不可达时，恢复后 Prometheus 会从 WAL 重放缓冲指标。
+**答案：** Prometheus 立即将收到的样本写入磁盘预写日志（WAL）。Remote Write 使用 snappy 压缩的 Protocol Buffers 将指标流式传至长期存储（Mimir）。远程端点不可达时，恢复后 Prometheus 会从 WAL 重放缓冲指标。
 
 ### **28. 比较合成监控与真实用户监控（RUM）。**
 **答案：**
@@ -134,7 +134,7 @@ histogram_quantile(
 - **真实用户监控（RUM）：** 直接在终端用户浏览器内捕获遥测数据，测量真实页面加载延迟和 JavaScript 错误。
 
 ### **29. 用于边缘日志采集的 Vector 与 Fluent Bit 是什么？**
-**答案：**用 Rust（Vector）或 C（Fluent Bit）编写的高性能轻量级日志转发器，以 DaemonSet 形式运行于 Kubernetes 节点（内存 $< 30\text{MB}$），解析容器日志并流式发送至 Loki/Kafka/Elasticsearch。
+**答案：** 用 Rust（Vector）或 C（Fluent Bit）编写的高性能轻量级日志转发器，以 DaemonSet 形式运行于 Kubernetes 节点（内存 $< 30\text{MB}$），解析容器日志并流式发送至 Loki/Kafka/Elasticsearch。
 
 ### **30. 如何使用 PromQL `predict_linear()` 主动预警磁盘空间？**
 **答案：**
@@ -144,28 +144,28 @@ predict_linear(node_filesystem_free_bytes[4h], 24 * 3600) < 0
 当前磁盘消耗速率表明文件系统将在**未来 24 小时内**耗尽空间时告警。
 
 ### **31. Prometheus 中的 Blackbox Exporter 是什么？**
-**答案：**通过 HTTP、HTTPS、DNS、TCP 和 ICMP 探测外部端点，验证可用性、响应延迟和 SSL 证书到期时间。
+**答案：** 通过 HTTP、HTTPS、DNS、TCP 和 ICMP 探测外部端点，验证可用性、响应延迟和 SSL 证书到期时间。
 
 ### **32. 什么是 Node Exporter？**
-**答案：**暴露 Linux 主机硬件和操作系统指标（CPU 利用率、内存使用、磁盘 I/O、网络流量），供 Prometheus 抓取。
+**答案：** 暴露 Linux 主机硬件和操作系统指标（CPU 利用率、内存使用、磁盘 I/O、网络流量），供 Prometheus 抓取。
 
 ### **33. 什么是 Kube-State-Metrics（KSM）？**
-**答案：**监听 Kubernetes API Server，输出 Kubernetes 对象健康和状态指标（Deployment 副本数、Pod 阶段、资源限制）。
+**答案：** 监听 Kubernetes API Server，输出 Kubernetes 对象健康和状态指标（Deployment 副本数、Pod 阶段、资源限制）。
 
 ### **34. 比较 OpenSearch 与 Elasticsearch。**
-**答案：**OpenSearch 是 Elastic 将许可证更改为 SSPL 后，由 AWS 和社区创建的 Elasticsearch 与 Kibana 的完全开源分支（Apache 2.0）。
+**答案：** OpenSearch 是 Elastic 将许可证更改为 SSPL 后，由 AWS 和社区创建的 Elasticsearch 与 Kibana 的完全开源分支（Apache 2.0）。
 
 ### **35. 什么是结构化日志（JSON）？为什么必须使用它？**
-**答案：**以 JSON 对象格式输出日志（`{"timestamp":"...","level":"info","user_id":"123"}`），避免脆弱的正则解析，让日志采集器直接摄取原生字段，实现即时索引和过滤。
+**答案：** 以 JSON 对象格式输出日志（`{"timestamp":"...","level":"info","user_id":"123"}`），避免脆弱的正则解析，让日志采集器直接摄取原生字段，实现即时索引和过滤。
 
 ### **36. 什么是 OpenTelemetry 分布式上下文 Baggage？**
-**答案：**将任意键值对（例如 `tenant_id="enterprise_456"`）随追踪上下文跨网络边界传播，让下游 Span 为指标和日志附加业务上下文。
+**答案：** 将任意键值对（例如 `tenant_id="enterprise_456"`）随追踪上下文跨网络边界传播，让下游 Span 为指标和日志附加业务上下文。
 
 ### **37. 什么是 Prometheus 告警去重与指纹？**
-**答案：**Prometheus 根据告警的全部标签名和值计算哈希（指纹）。Alertmanager 使用该指纹，对以高可用配对方式抓取相同目标的冗余 Prometheus 服务器发来的告警去重。
+**答案：** Prometheus 根据告警的全部标签名和值计算哈希（指纹）。Alertmanager 使用该指纹，对以高可用配对方式抓取相同目标的冗余 Prometheus 服务器发来的告警去重。
 
 ### **38. 什么是 Grafana 看板即代码（jsonnet / grafonnet）？**
-**答案：**通过 Jsonnet 或 TypeScript 以编程方式定义 Grafana 看板，实现版本控制、代码审查和自动化 CI/CD 部署。
+**答案：** 通过 Jsonnet 或 TypeScript 以编程方式定义 Grafana 看板，实现版本控制、代码审查和自动化 CI/CD 部署。
 
 ### **39. 比较 Prometheus 抓取间隔与评估间隔。**
 **答案：**
@@ -173,7 +173,7 @@ predict_linear(node_filesystem_free_bytes[4h], 24 * 3600) < 0
 - **`evaluation_interval`：** Prometheus 评估记录规则和告警规则的频率（例如每 30 秒）。
 
 ### **40. 什么是 Prometheus 记录规则？**
-**答案：**预先计算常用或计算开销高的 PromQL 表达式，将结果保存为新的时间序列，加速看板查询：
+**答案：** 预先计算常用或计算开销高的 PromQL 表达式，将结果保存为新的时间序列，加速看板查询：
 ```yaml
 groups:
   - name: custom_rules
@@ -183,7 +183,7 @@ groups:
 ```
 
 ### **41. 什么是 Prometheus TSDB 块压实？**
-**答案：**将较小的 2 小时 TSDB 内存映射块合并为磁盘上较大的 24 小时持久块，压实数据块并清理已删除序列。
+**答案：** 将较小的 2 小时 TSDB 内存映射块合并为磁盘上较大的 24 小时持久块，压实数据块并清理已删除序列。
 
 ### **42. 比较 Prometheus Head 块与持久块。**
 **答案：**
@@ -191,13 +191,13 @@ groups:
 - **持久块：** 磁盘上不可变、已压实的历史块，保存原始数据块和索引文件。
 
 ### **43. 什么是 Alertmanager 静默？**
-**答案：**在计划维护窗口内，根据标签匹配器（例如 `service="payment"`）暂时屏蔽特定告警通知。
+**答案：** 在计划维护窗口内，根据标签匹配器（例如 `service="payment"`）暂时屏蔽特定告警通知。
 
 ### **44. 什么是 Alertmanager 路由树？**
-**答案：**Alertmanager 的层次路由配置，根据匹配标签将告警路由至不同通知接收器（警告发往 Slack，严重告警发往 PagerDuty）。
+**答案：** Alertmanager 的层次路由配置，根据匹配标签将告警路由至不同通知接收器（警告发往 Slack，严重告警发往 PagerDuty）。
 
 ### **45. 什么是 Grafana 统一告警？**
-**答案：**Grafana 内的集中告警引擎，可通过单一 UI 或 API 为异构数据源（Prometheus、Loki、CloudWatch、PostgreSQL）创建和管理告警。
+**答案：** Grafana 内的集中告警引擎，可通过单一 UI 或 API 为异构数据源（Prometheus、Loki、CloudWatch、PostgreSQL）创建和管理告警。
 
 ### **46. 什么是 Prometheus 重标签配置（`relabel_configs` 与 `metric_relabel_configs`）？**
 **答案：**
@@ -205,28 +205,28 @@ groups:
 - **`metric_relabel_configs`：** 在抓取*之后*、存入 TSDB *之前*修改、过滤或丢弃单个指标样本。
 
 ### **47. 什么是 LogQL 基数聚合？**
-**答案：**在 Loki 中统计日志字段的唯一值（例如 `count_over_time({app="auth"} | json | unwrap user_id [1h])`）。
+**答案：** 在 Loki 中统计日志字段的唯一值（例如 `count_over_time({app="auth"} | json | unwrap user_id [1h])`）。
 
 ### **48. 什么是 OpenTelemetry 语义约定？**
-**答案：**跨语言的遥测属性标准命名规则（例如 `http.request.method`、`db.system`、`rpc.service`）。
+**答案：** 跨语言的遥测属性标准命名规则（例如 `http.request.method`、`db.system`、`rpc.service`）。
 
 ### **49. 什么是 OpenTelemetry OTLP 协议？**
-**答案：**OpenTelemetry 原生传输协议，通过 gRPC 或 HTTP/protobuf 传输以 Protocol Buffers 编码的遥测数据。
+**答案：** OpenTelemetry 原生传输协议，通过 gRPC 或 HTTP/protobuf 传输以 Protocol Buffers 编码的遥测数据。
 
 ### **50. 可观测性中的 eBPF 内核探测是什么？**
-**答案：**将沙箱化字节码附加到 Linux 内核 tracepoint 和 kprobe，以亚微秒级开销测量执行时长与丢包。
+**答案：** 将沙箱化字节码附加到 Linux 内核 tracepoint 和 kprobe，以亚微秒级开销测量执行时长与丢包。
 
 ### **51. 什么是 Prometheus DeadMansSwitch（Watchdog）？**
-**答案：**配置为全天候持续触发的告警。它路由至外部监控服务（Dead Man's Snitch / PagerDuty），验证整个 Prometheus $\rightarrow$ Alertmanager 告警流水线存活。
+**答案：** 配置为全天候持续触发的告警。它路由至外部监控服务（Dead Man's Snitch / PagerDuty），验证整个 Prometheus $\rightarrow$ Alertmanager 告警流水线存活。
 
 ### **52. 什么是 Grafana Agent / Grafana Alloy？**
-**答案：**基于 OpenTelemetry 和 Prometheus 的轻量级厂商中立遥测采集器，以单个二进制文件采集指标、日志、追踪和性能剖析。
+**答案：** 基于 OpenTelemetry 和 Prometheus 的轻量级厂商中立遥测采集器，以单个二进制文件采集指标、日志、追踪和性能剖析。
 
 ### **53. 什么是分布式追踪的 Span 上下文？**
-**答案：**包含 `TraceID`、`SpanID`、`TraceFlags` 和 `TraceState` 的不可变元数据，通过 HTTP/gRPC 请求头跨进程边界传递。
+**答案：** 包含 `TraceID`、`SpanID`、`TraceFlags` 和 `TraceState` 的不可变元数据，通过 HTTP/gRPC 请求头跨进程边界传递。
 
 ### **54. 什么是 Grafana Loki 日志流？**
-**答案：**具有完全相同的唯一标签集合的一串日志行，以压缩数据块形式存储在对象存储中。
+**答案：** 具有完全相同的唯一标签集合的一串日志行，以压缩数据块形式存储在对象存储中。
 
 ### **55. 比较 OpenTelemetry 自动插桩与手动插桩。**
 **答案：**
@@ -234,19 +234,19 @@ groups:
 - **手动插桩：** 开发者直接在代码中使用 OTel SDK 创建自定义 Span，记录业务属性。
 
 ### **56. 什么是 OpenTelemetry 资源属性？**
-**答案：**附加到某进程所输出全部遥测数据的实体元数据（例如 `service.name="order-api"`、`service.version="1.4.0"`、`deployment.environment="prod"`）。
+**答案：** 附加到某进程所输出全部遥测数据的实体元数据（例如 `service.name="order-api"`、`service.version="1.4.0"`、`deployment.environment="prod"`）。
 
 ### **57. 什么是 Jaeger 追踪？**
-**答案：**由 Uber 开发的 CNCF 开源分布式追踪平台，用于监控和排查微服务事务。
+**答案：** 由 Uber 开发的 CNCF 开源分布式追踪平台，用于监控和排查微服务事务。
 
 ### **58. 什么是 Prometheus Pushgateway？**
-**答案：**中间指标缓存，让短暂批处理作业（Prometheus 抓取前就会退出）能够推送指标。
+**答案：** 中间指标缓存，让短暂批处理作业（Prometheus 抓取前就会退出）能够推送指标。
 
 ### **59. 什么是 Grafana 变量 / 模板查询？**
-**答案：**看板内的动态下拉变量，让用户按集群、命名空间、Pod 或区域即时过滤面板。
+**答案：** 看板内的动态下拉变量，让用户按集群、命名空间、Pod 或区域即时过滤面板。
 
 ### **60. 什么是 OpenTelemetry Collector 内存限制处理器？**
-**答案：**OTel Collector 进程接近分配的内存阈值时，丢弃或暂停接收遥测批次，防止 OOM 崩溃。
+**答案：** OTel Collector 进程接近分配的内存阈值时，丢弃或暂停接收遥测批次，防止 OOM 崩溃。
 
 ---
 
@@ -274,7 +274,7 @@ sum(kube_pod_container_resource_limits{resource="cpu"}) by (pod, namespace) * 10
 - `increase()` 计算范围窗口内的绝对总增量（`increase(v[1h]) = rate(v[1h]) * 3600`）。
 
 ### **64. 什么是 PromQL 向量匹配（`on()`、`ignoring()`、`group_left()`、`group_right()`）？**
-**答案：**算术运算时匹配两个向量序列的标签：
+**答案：** 算术运算时匹配两个向量序列的标签：
 - `on(label)`：仅按指定标签匹配。
 - `ignoring(label)`：匹配时忽略指定标签。
 - `group_left`：多对一关系。
@@ -300,10 +300,10 @@ processors:
 ```
 
 ### **66. 什么是 OpenTelemetry 基于 TraceID 比例的采样器？**
-**答案：**在 SDK 层配置的头部采样器，根据 Trace ID 哈希确定性地采样一定比例的 Trace。
+**答案：** 在 SDK 层配置的头部采样器，根据 Trace ID 哈希确定性地采样一定比例的 Trace。
 
 ### **67. 什么是 Grafana Tempo 的追踪到日志及日志到追踪关联？**
-**答案：**在 Grafana 的 Tempo 数据源设置中配置映射 `traceId` 属性的 LogQL/Loki 查询，实现追踪与日志之间一键双向跳转。
+**答案：** 在 Grafana 的 Tempo 数据源设置中配置映射 `traceId` 属性的 LogQL/Loki 查询，实现追踪与日志之间一键双向跳转。
 
 ### **68. 比较 Thanos Querier 与 Thanos Store Gateway。**
 **答案：**
@@ -311,7 +311,7 @@ processors:
 - **Thanos Store Gateway：** 直接查询云对象存储（S3）中的长期历史块。
 
 ### **69. 什么是 Thanos Compactor？**
-**答案：**单实例后台服务，对 S3 中的历史 TSDB 块执行降采样（5 分钟和 1 小时分辨率）及保留策略。
+**答案：** 单实例后台服务，对 S3 中的历史 TSDB 块执行降采样（5 分钟和 1 小时分辨率）及保留策略。
 
 ### **70. Grafana Mimir 的架构是什么（Ingester、Distributor、Querier、Compactor）？**
 **答案：**
@@ -399,10 +399,10 @@ groups:
 3. **消费者：** 从收到的记录提取 `traceparent`，将其作为执行 Span 的父上下文，在异步边界间建立连续完整的追踪图。
 
 ### **77. 什么是 Grafana 合成监控？它如何与 Prometheus 集成？**
-**答案：**从全球边缘位置对生产域名执行自动化 HTTP、DNS、TCP 和 SSL 探测，将结果写为原生 Prometheus 时间序列指标（`probe_success`、`probe_duration_seconds`），交给 Alertmanager 统一告警。
+**答案：** 从全球边缘位置对生产域名执行自动化 HTTP、DNS、TCP 和 SSL 探测，将结果写为原生 Prometheus 时间序列指标（`probe_success`、`probe_duration_seconds`），交给 Alertmanager 统一告警。
 
 ### **78. 比较 eBPF Parca 与 Pyroscope 的全系统持续性能剖析。**
-**答案：**两者均利用 Linux eBPF 内核探针，以固定频率采样机器上全部进程的 CPU 指令指针，开销 $< 1\%$，无需修改应用代码，同时分析内核和用户态应用。
+**答案：** 两者均利用 Linux eBPF 内核探针，以固定频率采样机器上全部进程的 CPU 指令指针，开销 $< 1\%$，无需修改应用代码，同时分析内核和用户态应用。
 
 ### **79. 场景：工程师将无效语法写入 Alertmanager 配置，导致生产告警中断。如何为可观测性即代码实现 CI/CD？**
 **答案：**
@@ -414,13 +414,13 @@ groups:
 3. 仅在 CI 通过后，通过 GitOps（ArgoCD / Prometheus Operator CRD）部署配置。
 
 ### **80. 什么是 OpenTelemetry 数据库 Span 语义约定？**
-**答案：**标准属性：`db.system="postgresql"`、`db.name="orders"`、`db.statement="SELECT * FROM users WHERE id = ?"`、`db.operation="SELECT"`。
+**答案：** 标准属性：`db.system="postgresql"`、`db.name="orders"`、`db.statement="SELECT * FROM users WHERE id = ?"`、`db.operation="SELECT"`。
 
 ### **81. 什么是 Prometheus 过期处理？**
-**答案：**目标停止暴露某个时间序列后，Prometheus 在 5 分钟后用过期标记标注该序列，使范围查询干净地结束，避免绘制水平直线。
+**答案：** 目标停止暴露某个时间序列后，Prometheus 在 5 分钟后用过期标记标注该序列，使范围查询干净地结束，避免绘制水平直线。
 
 ### **82. 什么是 Grafana Loki 数据块压实？**
-**答案：**将同一天的小日志流块合并为 S3 中的大型压缩块，提高查询速度并降低对象存储 API 成本。
+**答案：** 将同一天的小日志流块合并为 S3 中的大型压缩块，提高查询速度并降低对象存储 API 成本。
 
 ### **83. 什么是 Alertmanager 路由匹配器（`matchers` 与 `match_re`）？**
 **答案：**
@@ -436,70 +436,70 @@ groups:
 - `INTERNAL`：内部业务逻辑计算。
 
 ### **85. 什么是 Prometheus 原生直方图（稀疏直方图）？**
-**答案：**采用指数桶布局，动态调整桶分辨率，无需在代码中配置固定 `le` 阈值，降低存储占用并提高分位数精度。
+**答案：** 采用指数桶布局，动态调整桶分辨率，无需在代码中配置固定 `le` 阈值，降低存储占用并提高分位数精度。
 
 ### **86. 什么是 Grafana Canvas 面板？**
-**答案：**交互式可视化面板，让工程师绘制自定义架构图、服务器机架和网络拓扑，并叠加实时指标值。
+**答案：** 交互式可视化面板，让工程师绘制自定义架构图、服务器机架和网络拓扑，并叠加实时指标值。
 
 ### **87. 什么是 OpenTelemetry 批处理器？**
-**答案：**网络发送前对 Span、日志和指标分批（`send_batch_size: 1024`、`timeout: 1s`），最大化网络吞吐量并减少 HTTP 握手开销。
+**答案：** 网络发送前对 Span、日志和指标分批（`send_batch_size: 1024`、`timeout: 1s`），最大化网络吞吐量并减少 HTTP 握手开销。
 
 ### **88. 什么是 LogQL 行格式过滤器？**
-**答案：**使用 `| line_format "{{.timestamp}} - {{.level}} - {{.message}}"` 即时重新格式化原始日志文本。
+**答案：** 使用 `| line_format "{{.timestamp}} - {{.level}} - {{.message}}"` 即时重新格式化原始日志文本。
 
 ### **89. 什么是 Prometheus 外部标签？**
-**答案：**附加到 Prometheus 实例输出全部指标的全局标签（例如 `cluster="us-east-1-prod"`），支持 Thanos/Mimir 跨集群聚合。
+**答案：** 附加到 Prometheus 实例输出全部指标的全局标签（例如 `cluster="us-east-1-prod"`），支持 Thanos/Mimir 跨集群聚合。
 
 ### **90. 什么是 Grafana 告警通知策略？**
-**答案：**Grafana 内嵌套的策略树，根据告警标签匹配器决定哪些联系点（Slack、Opsgenie、Webhook）接收通知。
+**答案：** Grafana 内嵌套的策略树，根据告警标签匹配器决定哪些联系点（Slack、Opsgenie、Webhook）接收通知。
 
 ### **91. 什么是 OpenTelemetry 尾部采样的概率策略？**
-**答案：**除保留全部错误 Trace 外，保留固定比例（例如 1%）的成功快速请求，作为正常流量行为基线。
+**答案：** 除保留全部错误 Trace 外，保留固定比例（例如 1%）的成功快速请求，作为正常流量行为基线。
 
 ### **92. 什么是通过 Compactor 实现的 Loki 保留策略？**
-**答案：**配置 `table_manager` 或 `compactor`，从云对象存储中自动删除超过 $N$ 天的日志块（例如 `retention_period: 30d`）。
+**答案：** 配置 `table_manager` 或 `compactor`，从云对象存储中自动删除超过 $N$ 天的日志块（例如 `retention_period: 30d`）。
 
 ### **93. 什么是 Prometheus 目标离线告警？**
-**答案：**对持续 2 分钟的 `up == 0` 告警，及时发现崩溃的抓取目标或停止工作的 Exporter 实例。
+**答案：** 对持续 2 分钟的 `up == 0` 告警，及时发现崩溃的抓取目标或停止工作的 Exporter 实例。
 
 ### **94. 什么是 OpenTelemetry 属性脱敏处理器？**
-**答案：**导出前自动掩码或删除 Span 属性和日志中的敏感个人信息字段（信用卡号、密码、授权令牌）。
+**答案：** 导出前自动掩码或删除 Span 属性和日志中的敏感个人信息字段（信用卡号、密码、授权令牌）。
 
 ### **95. 什么是 Grafana 追踪到指标关联？**
-**答案：**根据 OpenTelemetry Trace Span，实时自动生成 Prometheus 速率和延迟指标查询。
+**答案：** 根据 OpenTelemetry Trace Span，实时自动生成 Prometheus 速率和延迟指标查询。
 
 ### **96. 什么是 Prometheus 内存映射文件（mmap）？**
-**答案：**TSDB 利用操作系统虚拟内存 mmap，直接从磁盘缓存读取数据块，避免在 Prometheus 进程中分配双份堆内存。
+**答案：** TSDB 利用操作系统虚拟内存 mmap，直接从磁盘缓存读取数据块，避免在 Prometheus 进程中分配双份堆内存。
 
 ### **97. 什么是 Grafana Mimir 多租户？**
-**答案：**使用 `X-Scope-OrgID` HTTP 请求头强制严格租户隔离，为每个租户隔离指标、看板和告警规则。
+**答案：** 使用 `X-Scope-OrgID` HTTP 请求头强制严格租户隔离，为每个租户隔离指标、看板和告警规则。
 
 ### **98. 什么是 OpenTelemetry Span 事件？**
-**答案：**Span 内带时间戳的注解，记录某时刻的微事件（例如“cache_miss”“token_validated”），并带自定义键值属性。
+**答案：** Span 内带时间戳的注解，记录某时刻的微事件（例如“cache_miss”“token_validated”），并带自定义键值属性。
 
 ### **99. 什么是 Prometheus Blackbox SSL 证书过期告警？**
-**答案：**SSL 证书将在不足 14 天内过期时告警：
+**答案：** SSL 证书将在不足 14 天内过期时告警：
 ```promql
 probe_ssl_earliest_cert_expiry - time() < 14 * 86400
 ```
 
 ### **100. Grafana Loki 日志过滤流水线应采用什么顺序？**
-**答案：**优化查询性能的最佳实践顺序：标签匹配器（`{app="api"}`）$\rightarrow$ 行过滤器（`|= "error"`）$\rightarrow$ 解析器（`| json`）$\rightarrow$ 标签过滤器（`| status_code >= 500`）。
+**答案：** 优化查询性能的最佳实践顺序：标签匹配器（`{app="api"}`）$\rightarrow$ 行过滤器（`|= "error"`）$\rightarrow$ 解析器（`| json`）$\rightarrow$ 标签过滤器（`| status_code >= 500`）。
 
 ### **101. 什么是 OpenTelemetry Prometheus Remote Write 导出器？**
-**答案：**将 OTel 指标转换为 Prometheus Remote Write Protocol Buffers，并流式发送至 Prometheus/Mimir 后端。
+**答案：** 将 OTel 指标转换为 Prometheus Remote Write Protocol Buffers，并流式发送至 Prometheus/Mimir 后端。
 
 ### **102. 什么是 Prometheus 抓取超时（`scrape_timeout`）？**
-**答案：**Prometheus 等待目标 `/metrics` 端点返回数据的最长时长；超过后中止抓取并记录抓取失败。
+**答案：** Prometheus 等待目标 `/metrics` 端点返回数据的最长时长；超过后中止抓取并记录抓取失败。
 
 ### **103. 什么是 Grafana 插件架构？**
-**答案：**模块化扩展系统，支持数据源插件（连接新数据库）、面板插件（自定义图表）和应用插件（集成套件）。
+**答案：** 模块化扩展系统，支持数据源插件（连接新数据库）、面板插件（自定义图表）和应用插件（集成套件）。
 
 ### **104. 什么是 Alertmanager 重复间隔（`repeat_interval`）？**
-**答案：**对仍在触发的告警重新发送通知前需要等待的时间（例如每 4 小时）。
+**答案：** 对仍在触发的告警重新发送通知前需要等待的时间（例如每 4 小时）。
 
 ### **105. 什么是 OpenTelemetry SDK Trace Provider？**
-**答案：**应用进程内有状态的注册对象，管理 Tracer 实例、Span 处理器和采样器。
+**答案：** 应用进程内有状态的注册对象，管理 Tracer 实例、Span 处理器和采样器。
 
 ### **106. 什么是 Prometheus 标签值正则匹配（`=~` 与 `!~`）？**
 **答案：**
@@ -507,22 +507,22 @@ probe_ssl_earliest_cert_expiry - time() < 14 * 86400
 - `!~`：选择不匹配正则表达式的标签。
 
 ### **107. 什么是 Grafana Explore 模式？**
-**答案：**用于临时调试、日志分析（Loki）、追踪检查（Tempo）和 PromQL 指标探索的交互式排障空间，无需修改已保存的看板。
+**答案：** 用于临时调试、日志分析（Loki）、追踪检查（Tempo）和 PromQL 指标探索的交互式排障空间，无需修改已保存的看板。
 
 ### **108. 什么是 Alertmanager 分组等待时间（`group_wait`）？**
-**答案：**发送首条通知前缓冲初始告警的时间，以将多个关联告警合并（例如 30 秒）。
+**答案：** 发送首条通知前缓冲初始告警的时间，以将多个关联告警合并（例如 30 秒）。
 
 ### **109. 什么是 OpenTelemetry Jaeger 导出器弃用？**
-**答案：**Jaeger 原生接收 OTLP；直接使用 Jaeger 客户端 SDK 的方式已弃用，推荐标准 OTel SDK。
+**答案：** Jaeger 原生接收 OTLP；直接使用 Jaeger 客户端 SDK 的方式已弃用，推荐标准 OTel SDK。
 
 ### **110. 什么是 Prometheus 处理中请求限制（`max_requests_inflight`）？**
-**答案：**限制 API 服务器同时处理的 PromQL 查询数，防止失控的看板负载耗尽内存。
+**答案：** 限制 API 服务器同时处理的 PromQL 查询数，防止失控的看板负载耗尽内存。
 
 ### **111. 什么是 Grafana Live / WebSocket？**
-**答案：**实时流协议，通过持久 WebSocket 连接将采集器的实时指标更新直接推送到看板面板。
+**答案：** 实时流协议，通过持久 WebSocket 连接将采集器的实时指标更新直接推送到看板面板。
 
 ### **112. 什么是 Alertmanager 分组间隔（`group_interval`）？**
-**答案：**向已有触发告警组新增告警实例时，再次发送通知前的等待时间（例如 5 分钟）。
+**答案：** 向已有触发告警组新增告警实例时，再次发送通知前的等待时间（例如 5 分钟）。
 
 ### **113. 比较 OpenTelemetry 追踪上下文注入与提取。**
 **答案：**
@@ -535,148 +535,148 @@ probe_ssl_earliest_cert_expiry - time() < 14 * 86400
 - **范围向量：** 某时间窗口内的历史样本集合（`http_requests_total[5m]`），为 `rate()` 等函数所需。
 
 ### **115. 什么是 Grafana 看板版本历史？**
-**答案：**内置版本管理，跟踪看板每次保存，支持即时可视化差异比较和一键回滚。
+**答案：** 内置版本管理，跟踪看板每次保存，支持即时可视化差异比较和一键回滚。
 
 ### **116. Alertmanager Webhook 载荷的结构是什么？**
-**答案：**发送给外部故障管理系统的标准化 JSON 文档，包含告警元数据、状态（`firing`/`resolved`）、标签、注解和时间戳。
+**答案：** 发送给外部故障管理系统的标准化 JSON 文档，包含告警元数据、状态（`firing`/`resolved`）、标签、注解和时间戳。
 
 ### **117. 什么是 OpenTelemetry 插桩作用域？**
-**答案：**标识生成 Span 的具体库或模块（例如 `io.opentelemetry.spring-webmvc`）。
+**答案：** 标识生成 Span 的具体库或模块（例如 `io.opentelemetry.spring-webmvc`）。
 
 ### **118. 什么是 Prometheus 标签删除操作（`labeldrop`）？**
-**答案：**在指标重标签阶段，删除匹配正则表达式的指定标签，降低 TSDB 基数。
+**答案：** 在指标重标签阶段，删除匹配正则表达式的指定标签，降低 TSDB 基数。
 
 ### **119. 什么是 Grafana 组织多租户？**
-**答案：**Grafana 内部逻辑分区，将看板、数据源和用户隔离至独立组织空间。
+**答案：** Grafana 内部逻辑分区，将看板、数据源和用户隔离至独立组织空间。
 
 ### **120. 什么是 Alertmanager 通知模板？**
-**答案：**自定义 Go text/template 定义，将 Slack、电子邮件和 Webhook 消息格式化为丰富易读的故障告警。
+**答案：** 自定义 Go text/template 定义，将 Slack、电子邮件和 Webhook 消息格式化为丰富易读的故障告警。
 
 ### **121. 什么是 OpenTelemetry Zipkin 兼容性？**
-**答案：**OTel Collector 接收旧式 B3 传播头和 Zipkin JSON Span，将其转换为标准 OTLP。
+**答案：** OTel Collector 接收旧式 B3 传播头和 Zipkin JSON Span，将其转换为标准 OTLP。
 
 ### **122. 什么是 Prometheus 指标重置处理？**
 **答案：**`rate()` 和 `increase()` 自动检测计数器值下降（Pod/进程重启导致），并修正重置影响。
 
 ### **123. 什么是 Grafana 库面板？**
-**答案：**跨多个看板共享的可复用面板；修改库面板会更新所有引用它的看板。
+**答案：** 跨多个看板共享的可复用面板；修改库面板会更新所有引用它的看板。
 
 ### **124. 什么是 Alertmanager 静默过期？**
-**答案：**静默在计划结束时间后自动过期，无需人工干预即可恢复正常告警呼叫。
+**答案：** 静默在计划结束时间后自动过期，无需人工干预即可恢复正常告警呼叫。
 
 ### **125. 什么是 OpenTelemetry Span 链接？**
-**答案：**将一个 Span 链接到一个或多个无关 Trace 的 Span，捕获异步批处理和事件流中的因果关系。
+**答案：** 将一个 Span 链接到一个或多个无关 Trace 的 Span，捕获异步批处理和事件流中的因果关系。
 
 ### **126. 什么是 Prometheus 子查询（`rate(v[1m])[30m:1m]`）？**
-**答案：**对即时查询的结果，在历史时间窗口中执行范围查询。
+**答案：** 对即时查询的结果，在历史时间窗口中执行范围查询。
 
 ### **127. 什么是 Grafana 无服务器云监控？**
-**答案：**通过托管 IAM 集成，将 AWS CloudWatch、Azure Monitor 和 Google Cloud Monitoring 指标原生接入 Grafana。
+**答案：** 通过托管 IAM 集成，将 AWS CloudWatch、Azure Monitor 和 Google Cloud Monitoring 指标原生接入 Grafana。
 
 ### **128. 什么是 Alertmanager 高可用 Gossip 协议？**
-**答案：**Alertmanager 实例通过 Mesh Gossip（UDP/TCP 端口 9094）通信，跨集群同步活动告警、静默和通知状态。
+**答案：** Alertmanager 实例通过 Mesh Gossip（UDP/TCP 端口 9094）通信，跨集群同步活动告警、静默和通知状态。
 
 ### **129. 什么是 OpenTelemetry 日志数据模型？**
-**答案：**标准化日志事件模型，包含 Timestamp、ObservedTimestamp、SeverityNumber、SeverityText、Body、Attributes、TraceID 和 SpanID。
+**答案：** 标准化日志事件模型，包含 Timestamp、ObservedTimestamp、SeverityNumber、SeverityText、Body、Attributes、TraceID 和 SpanID。
 
 ### **130. 什么是 Prometheus 指标重标签操作 `keep`？**
-**答案：**在抓取重标签阶段，删除所有标签不匹配指定正则表达式的指标序列。
+**答案：** 在抓取重标签阶段，删除所有标签不匹配指定正则表达式的指标序列。
 
 ### **131. 什么是 Grafana 公共看板？**
-**答案：**为特定看板面板生成可公开分享的只读 URL，无需用户身份验证。
+**答案：** 为特定看板面板生成可公开分享的只读 URL，无需用户身份验证。
 
 ### **132. 什么是 Alertmanager PagerDuty 集成？**
-**答案：**直接向 PagerDuty Events API v2 发送结构化故障事件，Prometheus 将告警标记为已恢复时，自动解除 PagerDuty 中的故障。
+**答案：** 直接向 PagerDuty Events API v2 发送结构化故障事件，Prometheus 将告警标记为已恢复时，自动解除 PagerDuty 中的故障。
 
 ### **133. 什么是 OpenTelemetry Collector Filelog 接收器？**
-**答案：**直接从磁盘跟踪、解析、多行聚合和摄取容器日志文件，无需第三方日志守护进程。
+**答案：** 直接从磁盘跟踪、解析、多行聚合和摄取容器日志文件，无需第三方日志守护进程。
 
 ### **134. 什么是 Prometheus 指标重标签操作 `replace`？**
-**答案：**通过正则匹配和源标签字符串插值，构造或覆盖目标标签值。
+**答案：** 通过正则匹配和源标签字符串插值，构造或覆盖目标标签值。
 
 ### **135. 什么是 Grafana Tempo 搜索（TempoQL）？**
-**答案：**直接针对云对象存储，按时长、状态码、Span 名称和自定义属性搜索分布式 Trace。
+**答案：** 直接针对云对象存储，按时长、状态码、Span 名称和自定义属性搜索分布式 Trace。
 
 ### **136. 什么是 Alertmanager Slack Webhook 操作？**
-**答案：**将触发的告警格式化后发送至 Slack 频道，包含按严重程度着色的标识条（严重为红色，警告为黄色）和直接指向操作手册的链接。
+**答案：** 将触发的告警格式化后发送至 Slack 频道，包含按严重程度着色的标识条（严重为红色，警告为黄色）和直接指向操作手册的链接。
 
 ### **137. 什么是 OpenTelemetry 导出器重试与退避？**
-**答案：**自动缓冲网络导出失败的数据，并以指数退避重试，抵御短暂网络故障。
+**答案：** 自动缓冲网络导出失败的数据，并以指数退避重试，抵御短暂网络故障。
 
 ### **138. 什么是 Prometheus 范围查询 API（`/api/v1/query_range`）？**
-**答案：**在指定时间范围（`start`、`end`、`step`）内评估 PromQL 表达式，绘制时序折线图。
+**答案：** 在指定时间范围（`start`、`end`、`step`）内评估 PromQL 表达式，绘制时序折线图。
 
 ### **139. 什么是 Grafana Enterprise RBAC？**
-**答案：**细粒度角色访问控制，为特定看板文件夹和数据源分配权限（`viewer`、`editor`、`admin`）。
+**答案：** 细粒度角色访问控制，为特定看板文件夹和数据源分配权限（`viewer`、`editor`、`admin`）。
 
 ### **140. 什么是 Alertmanager Opsgenie 集成？**
-**答案：**将告警载荷路由至 Opsgenie API，动态映射优先级（严重为 P1，警告为 P3）。
+**答案：** 将告警载荷路由至 Opsgenie API，动态映射优先级（严重为 P1，警告为 P3）。
 
 ### **141. 什么是 OpenTelemetry Collector Span 指标处理器？**
-**答案：**在导出前实时聚合分布式追踪 Span，自动生成 Prometheus RED 指标（请求数、错误率、延迟直方图）。
+**答案：** 在导出前实时聚合分布式追踪 Span，自动生成 Prometheus RED 指标（请求数、错误率、延迟直方图）。
 
 ### **142. 什么是 Prometheus 即时查询 API（`/api/v1/query`）？**
-**答案：**在单一时间点评估 PromQL 表达式，渲染单值统计面板并评估告警规则。
+**答案：** 在单一时间点评估 PromQL 表达式，渲染单值统计面板并评估告警规则。
 
 ### **143. 什么是 Grafana OnCall？**
-**答案：**直接集成在 Grafana 中的开源值班管理和呼叫工具，支持升级链与轮值安排。
+**答案：** 直接集成在 Grafana 中的开源值班管理和呼叫工具，支持升级链与轮值安排。
 
 ### **144. 什么是 Alertmanager Telegram 集成？**
-**答案：**通过机器人 API 令牌，向 Telegram 群聊发送实时故障通知和恢复消息。
+**答案：** 通过机器人 API 令牌，向 Telegram 群聊发送实时故障通知和恢复消息。
 
 ### **145. 什么是 OpenTelemetry HTTP 语义约定？**
-**答案：**标准属性：`http.request.method="POST"`、`http.response.status_code=200`、`url.full="https://api.company.com/v1/charge"`。
+**答案：** 标准属性：`http.request.method="POST"`、`http.response.status_code=200`、`url.full="https://api.company.com/v1/charge"`。
 
 ### **146. 什么是 Prometheus 数据块编码（XOR / Gorilla）？**
-**答案：**使用双差分和 XOR 位移压缩连续 float64 时间戳及样本值，实现每个样本磁盘占用 $< 1.5$ 字节。
+**答案：** 使用双差分和 XOR 位移压缩连续 float64 时间戳及样本值，实现每个样本磁盘占用 $< 1.5$ 字节。
 
 ### **147. 什么是用于性能负载测试的 Grafana K6？**
-**答案：**现代面向开发者的 JavaScript 负载测试工具，将实时测试指标输出到 Prometheus 和 Grafana。
+**答案：** 现代面向开发者的 JavaScript 负载测试工具，将实时测试指标输出到 Prometheus 和 Grafana。
 
 ### **148. 什么是 Alertmanager 自动恢复？**
-**答案：**Prometheus 在可配置间隔（`resolve_timeout: 5m`）内不再发送触发告警后，自动向通知渠道发送 `[RESOLVED]` 通知。
+**答案：** Prometheus 在可配置间隔（`resolve_timeout: 5m`）内不再发送触发告警后，自动向通知渠道发送 `[RESOLVED]` 通知。
 
 ### **149. 什么是 OpenTelemetry Collector 路由处理器？**
-**答案：**根据传入 Span 属性或 HTTP 请求头，将遥测批次动态路由至不同后端导出器。
+**答案：** 根据传入 Span 属性或 HTTP 请求头，将遥测批次动态路由至不同后端导出器。
 
 ### **150. 什么是 Prometheus 指标重标签操作 `hashmod`？**
-**答案：**对标签值计算 MD5 哈希后取模，将抓取目标分配到多个 Prometheus 实例，实现水平扩展。
+**答案：** 对标签值计算 MD5 哈希后取模，将抓取目标分配到多个 Prometheus 实例，实现水平扩展。
 
 ### **151. 什么是 Grafana Loki 多行日志解析？**
-**答案：**使用 Promtail 或 Fluent Bit 的 `multiline` 阶段正则模式，将多行 Java/Python 堆栈合并为单个日志事件。
+**答案：** 使用 Promtail 或 Fluent Bit 的 `multiline` 阶段正则模式，将多行 Java/Python 堆栈合并为单个日志事件。
 
 ### **152. 什么是 Alertmanager MS Teams 集成？**
-**答案：**向 Microsoft Teams Webhook 频道发送结构化故障消息卡片。
+**答案：** 向 Microsoft Teams Webhook 频道发送结构化故障消息卡片。
 
 ### **153. 什么是 OpenTelemetry Collector Prometheus 接收器？**
-**答案：**在 OTel Collector 内复用 Prometheus 抓取配置，从 Kubernetes Pod 和端点拉取指标。
+**答案：** 在 OTel Collector 内复用 Prometheus 抓取配置，从 Kubernetes Pod 和端点拉取指标。
 
 ### **154. 什么是 Prometheus 即时向量比较（`> bool`）？**
-**答案：**对每个序列，比较成立返回 `1`，否则返回 `0`，而非过滤向量。
+**答案：** 对每个序列，比较成立返回 `1`，否则返回 `0`，而非过滤向量。
 
 ### **155. 什么是用于前端可观测性的 Grafana Faro？**
-**答案：**开源 JavaScript RUM SDK，捕获真实浏览器 Web 性能核心指标、错误和 Trace，直接发送至 OTel Collector。
+**答案：** 开源 JavaScript RUM SDK，捕获真实浏览器 Web 性能核心指标、错误和 Trace，直接发送至 OTel Collector。
 
 ### **156. 什么是 Alertmanager 抑制规则目标匹配器？**
-**答案：**匹配源告警触发时应被屏蔽的较低严重级别告警。
+**答案：** 匹配源告警触发时应被屏蔽的较低严重级别告警。
 
 ### **157. 什么是 OpenTelemetry Collector Kubernetes 属性处理器？**
-**答案：**查询 Kubernetes API Server，为传入遥测数据自动补充 Pod 名称、Namespace、Node 名称和 Deployment 标签。
+**答案：** 查询 Kubernetes API Server，为传入遥测数据自动补充 Pod 名称、Namespace、Node 名称和 Deployment 标签。
 
 ### **158. 什么是 Prometheus 偏移修饰符（`http_requests_total offset 1w`）？**
-**答案：**将向量评估时间向后移动指定时长（例如 1 周），比较当前指标与上周基线。
+**答案：** 将向量评估时间向后移动指定时长（例如 1 周），比较当前指标与上周基线。
 
 ### **159. 什么是 Grafana 数据链接？**
-**答案：**在看板面板上配置可点击链接，动态将时间范围和标签变量传递给其他看板或外部 URL。
+**答案：** 在看板面板上配置可点击链接，动态将时间范围和标签变量传递给其他看板或外部 URL。
 
 ### **160. 什么是 Alertmanager 路由继续匹配（`continue: true`）？**
-**答案：**允许告警继续匹配路由树中后续的同级路由，而非在首个匹配路由处停止。
+**答案：** 允许告警继续匹配路由树中后续的同级路由，而非在首个匹配路由处停止。
 
 ### **161. 什么是 OpenTelemetry Collector OTLP gRPC 接收端口（4317）？**
-**答案：**OTLP gRPC 遥测摄取的标准 IANA 端口；OTLP HTTP/protobuf 标准端口为 4318。
+**答案：** OTLP gRPC 遥测摄取的标准 IANA 端口；OTLP HTTP/protobuf 标准端口为 4318。
 
 ### **162. 什么是 Prometheus 标签连接函数（`label_join()`）？**
-**答案：**使用分隔符，将多个标签值合并为一个新标签字符串。
+**答案：** 使用分隔符，将多个标签值合并为一个新标签字符串。
 
 ### **163. 什么是 Grafana 告警实例状态（`Normal`、`Pending`、`Firing`、`NoData`、`Error`）？**
 **答案：**
@@ -686,28 +686,28 @@ probe_ssl_earliest_cert_expiry - time() < 14 * 86400
 - `NoData`：目标查询返回零个序列。
 
 ### **164. 什么是 Alertmanager Webhook TLS 验证？**
-**答案：**向 HTTPS Webhook 端点发送故障载荷时，强制验证 TLS 证书。
+**答案：** 向 HTTPS Webhook 端点发送故障载荷时，强制验证 TLS 证书。
 
 ### **165. OpenTelemetry TraceID 比例采样器的边界情况是什么？**
-**答案：**父 Span 被采样时，子 Span 无论比例如何都继承采样决定，防止追踪瀑布图断裂。
+**答案：** 父 Span 被采样时，子 Span 无论比例如何都继承采样决定，防止追踪瀑布图断裂。
 
 ### **166. 什么是 Prometheus 标签替换函数（`label_replace()`）？**
-**答案：**对源标签进行正则匹配并提取子字符串，以创建或覆盖目标标签值。
+**答案：** 对源标签进行正则匹配并提取子字符串，以创建或覆盖目标标签值。
 
 ### **167. 什么是 Grafana 告警执行错误处理（`Error` 与 `KeepLastState`）？**
-**答案：**决定底层数据查询超时时，告警进入 `Alerting` 状态还是保持先前状态。
+**答案：** 决定底层数据查询超时时，告警进入 `Alerting` 状态还是保持先前状态。
 
 ### **168. 什么是 Alertmanager 抑制源匹配器？**
-**答案：**定义用于抑制较低严重级别告警的高严重级别告警的标签匹配器。
+**答案：** 定义用于抑制较低严重级别告警的高严重级别告警的标签匹配器。
 
 ### **169. 什么是 OpenTelemetry 内存压舱物（旧机制）？**
-**答案：**在 Go 运行时分配虚拟字节切片以稳定 GC 频率，现已由 Go 原生 `GOMEMLIMIT` 替代。
+**答案：** 在 Go 运行时分配虚拟字节切片以稳定 GC 频率，现已由 Go 原生 `GOMEMLIMIT` 替代。
 
 ### **170. 什么是 Prometheus 时间函数（`time()`）？**
-**答案：**返回当前 Unix 时间戳（秒），用于算术表达式计算经过的时长。
+**答案：** 返回当前 Unix 时间戳（秒），用于算术表达式计算经过的时长。
 
 ### **171. 什么是 Grafana 告警联系点？**
-**答案：**接收告警通知的目标位置（Slack 频道、邮箱地址、PagerDuty 密钥）。
+**答案：** 接收告警通知的目标位置（Slack 频道、邮箱地址、PagerDuty 密钥）。
 
 ### **172. 什么是 Alertmanager 匹配运算符（`=`、`!=`、`=~`、`!~`）？**
 **答案：**
@@ -717,52 +717,52 @@ probe_ssl_earliest_cert_expiry - time() < 14 * 86400
 - `!~`：正则不匹配。
 
 ### **173. 什么是 OpenTelemetry Collector 转换处理器（OTTL）？**
-**答案：**OpenTelemetry 转换语言，用于在采集器流水线中修改、设置或删除遥测字段和属性。
+**答案：** OpenTelemetry 转换语言，用于在采集器流水线中修改、设置或删除遥测字段和属性。
 
 ### **174. 什么是 Prometheus 时间戳函数（`timestamp()`）？**
-**答案：**返回即时向量中每个样本的准确时间戳。
+**答案：** 返回即时向量中每个样本的准确时间戳。
 
 ### **175. 什么是 Grafana 阈值？**
-**答案：**基于数值指标，应用于统计面板和仪表的可配置颜色阈值（绿色、橙色、红色）。
+**答案：** 基于数值指标，应用于统计面板和仪表的可配置颜色阈值（绿色、橙色、红色）。
 
 ### **176. 什么是 Alertmanager 默认接收器？**
-**答案：**配置在路由树根部的备用通知渠道，接收不匹配任何子路由的告警。
+**答案：** 配置在路由树根部的备用通知渠道，接收不匹配任何子路由的告警。
 
 ### **177. 什么是 OpenTelemetry W3C Baggage 请求头（`baggage: ...`）？**
-**答案：**跨网络跳点传递逗号分隔键值对的 HTTP 请求头（`baggage: userId=alice,isRootUser=true`）。
+**答案：** 跨网络跳点传递逗号分隔键值对的 HTTP 请求头（`baggage: userId=alice,isRootUser=true`）。
 
 ### **178. 什么是 Prometheus 变化次数函数（`changes()`）？**
-**答案：**返回指标值在给定范围窗口内变化的次数。
+**答案：** 返回指标值在给定范围窗口内变化的次数。
 
 ### **179. 什么是 Grafana 转换？**
-**答案：**渲染前对查询结果执行客户端数据处理（连接表、重命名字段、过滤行、计算差值）。
+**答案：** 渲染前对查询结果执行客户端数据处理（连接表、重命名字段、过滤行、计算差值）。
 
 ### **180. 什么是 Alertmanager 集群 Mesh 端口（9094）？**
-**答案：**Alertmanager 集群节点之间通过 Gossip 传播告警状态的默认 TCP/UDP 端口。
+**答案：** Alertmanager 集群节点之间通过 Gossip 传播告警状态的默认 TCP/UDP 端口。
 
 ### **181. 什么是 OpenTelemetry Collector 健康检查扩展？**
-**答案：**暴露 `/healthz` HTTP 探针端点，让 Kubernetes 存活/就绪探针验证采集器状态。
+**答案：** 暴露 `/healthz` HTTP 探针端点，让 Kubernetes 存活/就绪探针验证采集器状态。
 
 ### **182. 什么是 Prometheus 导数函数（`deriv()`）？**
-**答案：**使用简单线性回归计算时间序列每秒导数，适用于 Gauge 指标。
+**答案：** 使用简单线性回归计算时间序列每秒导数，适用于 Gauge 指标。
 
 ### **183. 什么是 Grafana 注解？**
-**答案：**叠加在看板图表上的垂直可视标记，表示部署、故障开始、混沌测试等事件。
+**答案：** 叠加在看板图表上的垂直可视标记，表示部署、故障开始、混沌测试等事件。
 
 ### **184. 比较 Alertmanager 静默匹配器的精确匹配与正则匹配。**
-**答案：**静默可以按字面值或正则表达式匹配标签。
+**答案：** 静默可以按字面值或正则表达式匹配标签。
 
 ### **185. 什么是 OpenTelemetry 资源检测器？**
-**答案：**自动检测主机环境元数据（AWS EC2 实例 ID、GCP 可用区、Docker 容器 ID），附加到遥测数据。
+**答案：** 自动检测主机环境元数据（AWS EC2 实例 ID、GCP 可用区、Docker 容器 ID），附加到遥测数据。
 
 ### **186. 什么是 Prometheus Holt-Winters 函数（`holt_winters()`）？**
-**答案：**基于双指数平滑生成时间序列的平滑值，用于季节性趋势分析。
+**答案：** 基于双指数平滑生成时间序列的平滑值，用于季节性趋势分析。
 
 ### **187. 什么是 Grafana 看板播放列表？**
-**答案：**按固定间隔自动循环展示精选看板序列，适用于网络运维中心（NOC）电视墙。
+**答案：** 按固定间隔自动循环展示精选看板序列，适用于网络运维中心（NOC）电视墙。
 
 ### **188. 什么是 Alertmanager 智能 HTML 邮件模板？**
-**答案：**生成响应式 HTML 邮件通知，嵌入故障图表和告警元数据。
+**答案：** 生成响应式 HTML 邮件通知，嵌入故障图表和告警元数据。
 
 ### **189. 比较 OpenTelemetry 累计与增量时间性。**
 **答案：**
@@ -770,34 +770,34 @@ probe_ssl_earliest_cert_expiry - time() < 14 * 86400
 - **增量：** 计数器记录上次导出以来的增量（CloudWatch/Datadog 标准）。
 
 ### **190. 什么是 Prometheus 月天数函数（`days_in_month()`）？**
-**答案：**返回指定月份的天数，用于 PromQL 中的月度计费计算。
+**答案：** 返回指定月份的天数，用于 PromQL 中的月度计费计算。
 
 ### **191. 什么是 Grafana 状态时间线面板？**
-**答案：**可视化多个 Pod 或服务器随时间的状态变化（例如绿色表示健康，红色表示错误）。
+**答案：** 可视化多个 Pod 或服务器随时间的状态变化（例如绿色表示健康，红色表示错误）。
 
 ### **192. 什么是 Alertmanager Webhook 重试次数？**
-**答案：**HTTP Webhook 通知发送失败并记录错误前，可配置的重试次数。
+**答案：** HTTP Webhook 通知发送失败并记录错误前，可配置的重试次数。
 
 ### **193. 什么是 OpenTelemetry 导出器压缩（`gzip`、`snappy` 与 `none`）？**
-**答案：**压缩传输中的载荷字节；`snappy` 在高吞吐量和低 CPU 开销之间提供最佳平衡。
+**答案：** 压缩传输中的载荷字节；`snappy` 在高吞吐量和低 CPU 开销之间提供最佳平衡。
 
 ### **194. 什么是 Prometheus 小时函数（`hour()`）？**
-**答案：**返回 UTC 时间中的小时（0–23），可在告警规则中将呼叫限制在工作时间。
+**答案：** 返回 UTC 时间中的小时（0–23），可在告警规则中将呼叫限制在工作时间。
 
 ### **195. 什么是 Grafana 火焰图面板？**
-**答案：**可视化分层性能剖析数据（Pyroscope），定位消耗最多 CPU 或内存分配的具体函数。
+**答案：** 可视化分层性能剖析数据（Pyroscope），定位消耗最多 CPU 或内存分配的具体函数。
 
 ### **196. 什么是 Alertmanager 日志格式（`log.format=json`）？**
-**答案：**配置 Alertmanager 守护进程输出结构化 JSON 日志，供集中日志聚合。
+**答案：** 配置 Alertmanager 守护进程输出结构化 JSON 日志，供集中日志聚合。
 
 ### **197. 什么是 OpenTelemetry 日志导出器（调试导出器）？**
-**答案：**将原始遥测载荷直接输出至 stdout，用于本地开发和调试。
+**答案：** 将原始遥测载荷直接输出至 stdout，用于本地开发和调试。
 
 ### **198. 什么是 Prometheus 星期函数（`day_of_week()`）？**
-**答案：**返回 UTC 时间中的星期（0=星期日，6=星期六），用于 PromQL 时间路由。
+**答案：** 返回 UTC 时间中的星期（0=星期日，6=星期六），用于 PromQL 时间路由。
 
 ### **199. 什么是 Grafana GeoMap 面板？**
-**答案：**在三维世界地图上展示地理数据，按城市叠加客户端流量和边缘延迟。
+**答案：** 在三维世界地图上展示地理数据，按城市叠加客户端流量和边缘延迟。
 
 ### **200. 什么是企业可观测性成熟度模型？**
 **答案：**

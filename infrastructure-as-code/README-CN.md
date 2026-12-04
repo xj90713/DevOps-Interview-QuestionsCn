@@ -80,7 +80,7 @@ lifecycle {
 ### **16. 比较 `.terraform.lock.hcl` 与 `terraform.tfstate`。**
 **答案：**
 - **`.terraform.lock.hcl`：** 依赖锁文件记录准确的provider插件版本和加密哈希值；提交到 Git。
-- **`terraform.tfstate`：**记录实时云资源ID和属性；存储在加密的远程后端，从未提交给 Git。
+- **`terraform.tfstate`：** 记录实时云资源ID和属性；存储在加密的远程后端，从未提交给 Git。
 
 ### **17. 如何保护 Terraform 中的敏感值？**
 **答案：** 使用 `sensitive = true` 标记变量/输出，以防止在 CLI 标准输出或 CI 日志中显示。 *警告：状态文件仍然包含纯文本敏感值，并且必须存储在具有受限 IAM 的 KMS 加密 S3 后端中。*
